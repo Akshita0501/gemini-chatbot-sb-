@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fa;
+    }
+
+    /* Floating Chat Button */
+    #chatbot-button {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #0066ff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+    }
+
+    #chatbot-button img {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Popup Chat Window */
+    #chat-popup {
+      display: none;
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 350px;
+      height: 500px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      flex-direction: column;
+      z-index: 9998;
+    }
+
+    #chat-header {
+      background-color: #0066ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #chat-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      line-height: 1.4;
+    }
+
+    .user {
+      background: #e6f0ff;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #f1f1f1;
+      align-self: flex-start;
+    }
+
+    #chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+      background: white;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      outline: none;
+    }
+
+    #send-btn {
+      background-color: #0066ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    #send-btn:hover {
+      background-color: #0052cc;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Button -->
+  <div id="chatbot-button">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712107.png" alt="Chat" />
+  </div>
+
+  <!-- Chat Popup -->
+  <div id="chat-popup">
+    <div id="chat-header">💬 Gemini Chatbot</div>
+    <div id="chat-body"></div>
+    <div id="chat-input">
+      <input id="user-input" type="text" placeholder="Type your message..." />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const button = document.getElementById("chatbot-button");
+    const popup = document.getElementById("chat-popup");
+    const input = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const chatBody = document.getElementById("chat-body");
+
+    button.onclick = () => {
+      popup.style.display = popup.style.display === "flex" ? "none" : "flex";
+    };
+
+    sendBtn.onclick = async () => {
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Add user message
+      chatBody.innerHTML += `<div class="message user">${text}</div>`;
+      input.value = "";
+
+      // Add "thinking" message
+      const thinking = document.createElement("div");
+      thinking.className = "message bot";
+      thinking.textContent = "Thinking...";
+      chatBody.appendChild(thinking);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      // Simulate bot reply for now
+      setTimeout(() => {
+        thinking.textContent = "Hi 👋 I'm Gemini Chatbot. Soon I’ll answer your questions using Gemini API!";
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
